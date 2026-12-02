@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -64,10 +65,15 @@ export default function HomeScreen() {
             } else {
               Alert.alert(
                 "Album clicked: " +
-                  album.collectionName +
-                  "\n" +
+                  album.collectionName,
                   "URL: " +
-                  album.collectionViewUrl
+                  album.collectionViewUrl,
+                [
+                  {
+                    text: "Linki Aç",
+                    onPress: () => Linking.openURL(album.collectionViewUrl),
+                  },
+                ]
               );
             }
           }}
