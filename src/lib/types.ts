@@ -1,4 +1,4 @@
-type ITunesAPIResult = {
+export type ITunesAPIResult = {
   resultCount: number;
   results: Array<ITunesAlbumeResult>;
 };
