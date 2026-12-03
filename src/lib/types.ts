@@ -1,27 +1,27 @@
-export type ITunesAPIResult = {
+export interface ITunesAPIResult {
   resultCount: number;
-  results: Array<ITunesAlbumeResult>;
-};
+  results: ITunesAlbumResult[];
+}
 
-type ITunesAlbumeResult = {
+export interface ITunesAlbumResult {
   wrapperType: string;
   collectionType: string;
   artistId: number;
   collectionId: number;
-  amgArtistId: number;
+  amgArtistId?: number;
   artistName: string;
   collectionName: string;
   collectionCensoredName: string;
-  artistViewUrl: string;
+  artistViewUrl?: string;
   collectionViewUrl: string;
-  artworkUrl60: string;
+  artworkUrl60?: string;
   artworkUrl100: string;
-  collectionPrice: number;
-  collectionExplicitness: string;
-  trackCount: number;
-  copyright: string;
-  country: string;
-  currency: string;
+  collectionPrice?: number;
+  collectionExplicitness?: string;
+  trackCount?: number;
+  copyright?: string;
+  country?: string;
+  currency?: string;
   releaseDate: string;
   primaryGenreName: string;
-};
+}
