@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "b23120061-mobile-programming-project",
+    "name": "Albüm Rafı",
     "slug": "b23120061-mobile-programming-project",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -17,14 +17,14 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.b231210061.albumrafi"
     },
     "web": {
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
@@ -37,7 +37,6 @@
       "expo-status-bar"
     ],
     "experiments": {
-      "typedRoutes": true,
       "reactCompiler": true
     }
   }
