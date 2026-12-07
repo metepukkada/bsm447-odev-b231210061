@@ -7,6 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   FlatList,
   Pressable,
   StyleSheet,
@@ -18,7 +19,7 @@ import {
 export function AlbumListScreen() {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const albums = useClassicalAlbums();
+  const { albums, loading, error, reload } = useClassicalAlbums();
   const { recentSearches, addSearch } = useRecentSearches();
   const [query, setQuery] = useState("");
 
@@ -61,15 +62,31 @@ export function AlbumListScreen() {
         </View>
       </View>
 
-      <FlatList
-        data={filteredAlbums}
-        keyExtractor={(item) => String(item.collectionId)}
-        contentContainerStyle={styles.listContent}
-        keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => (
-          <AlbumCard album={item} onPress={openDetail} />
-        )}
-      />
+      {loading ? (
+        <View style={styles.center}>
+          <ActivityIndicator size="large" color="#38BDF8" />
+          <Text style={styles.message}>Yükleniyor…</Text>
+        </View>
+      ) : error ? (
+        <View style={styles.center}>
+          <Text style={styles.message}>
+            Albümler yüklenemedi. İnternet bağlantını kontrol et.
+          </Text>
+          <Pressable onPress={reload} style={styles.retryButton}>
+            <Text style={styles.retryText}>Tekrar dene</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <FlatList
+          data={filteredAlbums}
+          keyExtractor={(item) => String(item.collectionId)}
+          contentContainerStyle={styles.listContent}
+          keyboardShouldPersistTaps="handled"
+          renderItem={({ item }) => (
+            <AlbumCard album={item} onPress={openDetail} />
+          )}
+        />
+      )}
     </View>
   );
 }
@@ -110,5 +127,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingBottom: 24,
     gap: 10,
+  },
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
+    gap: 12,
+  },
+  message: {
+    color: "#9CA3AF",
+    fontSize: 14,
+    textAlign: "center",
+  },
+  retryButton: {
+    backgroundColor: "#38BDF8",
+    borderRadius: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  retryText: {
+    color: "#0F131A",
+    fontSize: 14,
+    fontWeight: "700",
   },
 });
