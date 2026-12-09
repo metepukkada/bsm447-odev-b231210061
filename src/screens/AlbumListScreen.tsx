@@ -1,4 +1,5 @@
 import { AlbumCard } from "@/components/AlbumCard";
+import { colors } from "@/constants/colors";
 import { useClassicalAlbums } from "@/hooks/use-classical-albums";
 import { useRecentSearches } from "@/hooks/use-recent-searches";
 import type { ITunesAlbumResult } from "@/lib/types";
@@ -46,8 +47,9 @@ export function AlbumListScreen() {
           onChangeText={setQuery}
           onSubmitEditing={() => addSearch(query)}
           placeholder="Albüm ara"
-          placeholderTextColor="#6B7280"
+          placeholderTextColor={colors.placeholder}
           returnKeyType="search"
+          keyboardAppearance="dark"
         />
         <View style={styles.chipRow}>
           {recentSearches.map((term) => (
@@ -64,7 +66,7 @@ export function AlbumListScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#38BDF8" />
+          <ActivityIndicator size="large" color={colors.primary} />
           <Text style={styles.message}>Yükleniyor…</Text>
         </View>
       ) : error ? (
@@ -94,18 +96,18 @@ export function AlbumListScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0F131A",
+    backgroundColor: colors.background,
   },
   header: {
     padding: 14,
     gap: 10,
   },
   searchInput: {
-    backgroundColor: "#181C24",
+    backgroundColor: colors.surface,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: "#F3F4F6",
+    color: colors.text,
     fontSize: 14,
   },
   chipRow: {
@@ -114,13 +116,13 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   chip: {
-    backgroundColor: "#1D283A",
+    backgroundColor: colors.chip,
     borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   chipText: {
-    color: "#BAE6FD",
+    color: colors.primarySoft,
     fontSize: 12,
   },
   listContent: {
@@ -136,18 +138,18 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   message: {
-    color: "#9CA3AF",
+    color: colors.textMuted,
     fontSize: 14,
     textAlign: "center",
   },
   retryButton: {
-    backgroundColor: "#38BDF8",
+    backgroundColor: colors.primary,
     borderRadius: 10,
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
   retryText: {
-    color: "#0F131A",
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: "700",
   },

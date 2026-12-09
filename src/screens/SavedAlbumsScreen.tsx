@@ -1,4 +1,5 @@
 import { AlbumCard } from "@/components/AlbumCard";
+import { colors } from "@/constants/colors";
 import { useSavedAlbums } from "@/context/SavedAlbumsContext";
 import type { ITunesAlbumResult } from "@/lib/types";
 import type { RootStackParamList } from "@/navigation/types";
@@ -41,7 +42,7 @@ export function SavedAlbumsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0F131A",
+    backgroundColor: colors.background,
   },
   listContent: {
     padding: 14,
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
     fontSize: 40,
   },
   emptyText: {
-    color: "#9CA3AF",
+    color: colors.textMuted,
     fontSize: 15,
   },
 });

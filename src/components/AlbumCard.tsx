@@ -1,3 +1,4 @@
+import { colors } from "@/constants/colors";
 import type { ITunesAlbumResult } from "@/lib/types";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -26,7 +27,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#181C24",
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 10,
     gap: 12,
@@ -41,12 +42,12 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   title: {
-    color: "#F3F4F6",
+    color: colors.text,
     fontSize: 14,
     fontWeight: "600",
   },
   artist: {
-    color: "#9CA3AF",
+    color: colors.textMuted,
     fontSize: 12,
   },
 });
