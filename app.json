@@ -19,7 +19,7 @@
       "package": "com.b231210061.albumrafi"
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -36,6 +36,11 @@
     ],
     "experiments": {
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "88ddb42f-4963-45ac-a985-b44e47b801b9"
+      }
     }
   }
 }

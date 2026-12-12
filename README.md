@@ -22,14 +22,15 @@ Arama klavyeden gönderilince (`onSubmitEditing`) SQLite'a yazılır. Arama kutu
 
 ## Ekran görüntüleri
 
+
 | Liste | Detay | Kaydedilenler |
-|---|---|---|
-| ![Liste](docs/liste.png) | ![Detay](docs/detay.png) | ![Kaydedilenler](docs/kaydedilenler.png) |
+| :---: | :---: | :---: |
+| <img src="docs/liste.jpeg" alt="Liste" width="250"> | <img src="docs/detay.jpeg" alt="Detay" width="250"> | <img src="docs/kaydedilenler.jpeg" alt="Kaydedilenler" width="250"> |
 
 ## Bağlantılar
 
-- APK: _eklenecek_
-- Ekran kaydı (≤ 1 dk): _eklenecek_
+- APK: [APK URL](https://expo.dev/accounts/mete_pukkada/projects/b23120061-mobile-programming-project/builds/d4e40921-813b-413d-afce-980f5c6d692f) (Geçerlilik 25 Aralık Tarihine Kadar!)
+- Ekran kaydı: [YT URL](https://www.youtube.com/watch?v=eHguUAy_Yuk)
 
 ## Çalıştırma
 
